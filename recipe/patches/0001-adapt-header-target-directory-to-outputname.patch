@@ -1,7 +1,7 @@
-From e86aab1440b0a0dea69237620fa5c31ebebdc62e Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Sun, 14 Feb 2021 15:52:27 +0100
-Subject: [PATCH 01/13] adapt header target directory to outputname
+Subject: [PATCH] adapt header target directory to outputname
 
 ---
  faiss/CMakeLists.txt     | 20 ++++++++++++++++----
@@ -9,10 +9,10 @@ Subject: [PATCH 01/13] adapt header target directory to outputname
  2 files changed, 24 insertions(+), 5 deletions(-)
 
 diff --git a/faiss/CMakeLists.txt b/faiss/CMakeLists.txt
-index 1cd1695..82adc6f 100644
+index fdc59a04ad6b..23cb9e8998fa 100644
 --- a/faiss/CMakeLists.txt
 +++ b/faiss/CMakeLists.txt
-@@ -434,9 +434,14 @@ else()
+@@ -511,9 +511,14 @@ else()
  endif()
  
  add_library(faiss ${FAISS_SRC})
@@ -28,7 +28,7 @@ index 1cd1695..82adc6f 100644
    set_target_properties(faiss_avx2 PROPERTIES EXCLUDE_FROM_ALL TRUE)
  endif()
  if(NOT WIN32)
-@@ -744,6 +749,13 @@ else()
+@@ -872,6 +877,13 @@ else()
    target_link_libraries(faiss_sve PRIVATE ${LAPACK_LIBRARIES})
  endif()
  
@@ -42,7 +42,7 @@ index 1cd1695..82adc6f 100644
  install(TARGETS faiss
    EXPORT faiss-targets
    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-@@ -785,7 +797,7 @@ endif()
+@@ -913,7 +925,7 @@ endif()
  foreach(header ${FAISS_HEADERS})
    get_filename_component(dir ${header} DIRECTORY )
    install(FILES ${header}
@@ -51,23 +51,29 @@ index 1cd1695..82adc6f 100644
    )
  endforeach()
  
-@@ -802,9 +814,9 @@ configure_file(${PROJECT_SOURCE_DIR}/cmake/faiss-config.cmake.in
+@@ -933,7 +945,7 @@ configure_file(${PROJECT_SOURCE_DIR}/cmake/faiss-config.cmake.in
  )
  install(FILES ${PROJECT_BINARY_DIR}/cmake/faiss-config.cmake
    ${PROJECT_BINARY_DIR}/cmake/faiss-config-version.cmake
 -  DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/faiss
 +  DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/${libname}
  )
+ if(FAISS_ENABLE_DISK_IVF)
+   install(FILES ${PROJECT_SOURCE_DIR}/cmake/FindLibAIO.cmake
+@@ -942,7 +954,7 @@ if(FAISS_ENABLE_DISK_IVF)
+ endif()
  
  install(EXPORT faiss-targets
 -  DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/faiss
 +  DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/${libname}
  )
+ 
+ # Optimal k-means: the single-cluster cost tables must be the same in every
 diff --git a/faiss/gpu/CMakeLists.txt b/faiss/gpu/CMakeLists.txt
-index 5074045..4dfdaf5 100644
+index 3bdaee6ecb62..6d5de4dd4214 100644
 --- a/faiss/gpu/CMakeLists.txt
 +++ b/faiss/gpu/CMakeLists.txt
-@@ -332,10 +332,17 @@ target_link_libraries(faiss_sve PRIVATE faiss_gpu_objs)
+@@ -348,10 +348,17 @@ target_link_libraries(faiss_sve PRIVATE faiss_gpu_objs)
  
  install(TARGETS faiss_gpu_objs EXPORT faiss-targets)
  

@@ -1,7 +1,7 @@
-From 71887b32f3bf6f5532d26c7a091555b3c67d9f64 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Thu, 8 Aug 2024 08:26:56 +1100
-Subject: [PATCH 07/13] don't hide faiss::gpu symbols on windows
+Subject: [PATCH] don't hide faiss::gpu symbols on windows
 
 This is a windows-only patch; the python bindings need the GPU object
 library linkage to propagate.
@@ -14,10 +14,10 @@ from cuBLAS.
  2 files changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/faiss/gpu/CMakeLists.txt b/faiss/gpu/CMakeLists.txt
-index 4dfdaf5..2ef652d 100644
+index 6d5de4dd4214..e0799e4509a1 100644
 --- a/faiss/gpu/CMakeLists.txt
 +++ b/faiss/gpu/CMakeLists.txt
-@@ -324,11 +324,11 @@ endif()
+@@ -340,11 +340,11 @@ endif()
  # Export FAISS_GPU_HEADERS variable to parent scope.
  set(FAISS_GPU_HEADERS ${FAISS_GPU_HEADERS} PARENT_SCOPE)
  
@@ -35,12 +35,12 @@ index 4dfdaf5..2ef652d 100644
  install(TARGETS faiss_gpu_objs EXPORT faiss-targets)
  
 diff --git a/faiss/python/CMakeLists.txt b/faiss/python/CMakeLists.txt
-index 1361113..9e4b085 100644
+index 53fccdb66f26..5f4e4f2a0aa8 100644
 --- a/faiss/python/CMakeLists.txt
 +++ b/faiss/python/CMakeLists.txt
-@@ -237,11 +237,11 @@ if(FAISS_ENABLE_GPU)
+@@ -251,11 +251,11 @@ if(FAISS_ENABLE_GPU)
      if(FAISS_ENABLE_CUVS AND NOT TARGET cuvs::cuvs)
-       find_package(cuvs)
+       find_package(cuvs REQUIRED)
      endif()
 -    target_link_libraries(swigfaiss PRIVATE CUDA::cudart $<$<BOOL:${FAISS_ENABLE_CUVS}>:cuvs::cuvs>)
 -    target_link_libraries(swigfaiss_avx2 PRIVATE CUDA::cudart $<$<BOOL:${FAISS_ENABLE_CUVS}>:cuvs::cuvs>)

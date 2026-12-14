@@ -1,17 +1,17 @@
-From e0739792c8ebb4247c03047e33a415ceedcd9618 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Wed, 2 Jun 2021 22:58:19 +0200
-Subject: [PATCH 03/13] enable building libfaiss_avx2 without libfaiss
+Subject: [PATCH] enable building libfaiss_avx2 without libfaiss
 
 ---
  faiss/CMakeLists.txt | 19 +++++++++++--------
  1 file changed, 11 insertions(+), 8 deletions(-)
 
 diff --git a/faiss/CMakeLists.txt b/faiss/CMakeLists.txt
-index 82adc6f..3b49bff 100644
+index 23cb9e8998fa..97af17d9d5ff 100644
 --- a/faiss/CMakeLists.txt
 +++ b/faiss/CMakeLists.txt
-@@ -756,18 +756,21 @@ else()
+@@ -884,18 +884,21 @@ else()
    get_target_property(libname faiss OUTPUT_NAME)
  endif()
  
